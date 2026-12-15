@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "railscout"
+version = "0.1.0"
+description = "RailScout: UNIIMENTE research and idea-refinement organ (UAT refinement loop receiver)"
+requires-python = ">=3.11"
+dependencies = [
+    "uniimente-kernel-boundaries @ https://github.com/dababiyoda/uniimente-kernel/archive/4999acff1a69502c05af455fbccfca380cad18ee.tar.gz",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+railscout = "railscout.cli:main"
+
+[tool.setuptools]
+packages = ["railscout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
