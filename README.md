@@ -1,12 +1,19 @@
 # RailScout
 
-RailScout is the research, evidence and idea-refinement organ of UNIIMENTE. It has
-two runtimes: the bounded source appraiser below, and the
-[refinement loop](#run-the-refinement-loop). The appraiser
-checks a **provided** opportunity packet. It checks that every quoted passage
-exists in unchanged source bytes, retains the contrary case, and refuses to call
-an opportunity ready for review when the buyer, budget, verifier or decision is
-unsupported. It does not discover markets or authenticate external claims.
+Egregore organ.
+
+RailScout is the research, evidence, invention and idea-refinement organ of
+UNIIMENTE. It currently exposes two complementary, non-authoritative surfaces:
+
+1. **Bounded source appraiser (`appraise` / `verify`)** — stdlib-only v0 that
+   appraises a **provided** opportunity packet. It checks that every quoted
+   passage exists in unchanged source bytes, retains the contrary case, and
+   refuses to call an opportunity ready for review when the buyer, budget,
+   verifier or decision is unsupported. It does not discover markets or
+   authenticate external claims.
+2. **Refinement loop runtime (`cycle` / `status` / `compact`)** — receiving side
+   of the UAT refinement loop (wire contract v1). See
+   [docs/REFINEMENT_LOOP.md](docs/REFINEMENT_LOOP.md).
 
 ## Run the bounded source appraiser
 
@@ -19,6 +26,9 @@ python -m railscout verify /tmp/railscout-receipt.json \
   --source-root examples/project-source-packet
 python -m unittest tests.test_appraise -v
 ```
+
+The other tests need the development install: `pip install -e ".[dev]"`, then
+`python -m pytest`.
 
 The checked-in `examples/project-source-packet/receipt.json` is a deterministic
 demonstration against three **real project source excerpts**. It finds a direct
@@ -38,16 +48,19 @@ is required before the optimistic `READY_FOR_HUMAN_REVIEW` status. That status
 still means only that a human can inspect the packet, never that a buyer or
 external institution has accepted it.
 
-## Run the refinement loop
+## Refinement loop runtime (contract v1)
 
-The receiving side of the UAT refinement loop: it reads idea messages, writes
-acknowledgements and returns refinements. It needs the pinned
-`uniimente-kernel-boundaries` package (`pip install -e '.[dev]'`). See
+UNIIMENTE research, invention and idea-refinement organ. First runtime: the
+receiving side of the UAT refinement loop. See
 [docs/REFINEMENT_LOOP.md](docs/REFINEMENT_LOOP.md).
+
+Requires the pinned `uniimente-kernel-boundaries` dependency (see
+`pyproject.toml`).
 
 ```bash
 python -m railscout cycle --outbox DIR --state DIR [--research DIR] [--return-acks DIR]
-python -m pytest -q   # both runtimes
+python -m railscout status --state DIR
+python -m railscout compact --state DIR --now ISO_UTC
 ```
 
 ## GREG boundary and build order
