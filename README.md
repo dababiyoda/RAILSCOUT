@@ -24,7 +24,9 @@ python -m railscout appraise examples/project-source-packet/manifest.json \
   --source-root examples/project-source-packet --output /tmp/railscout-receipt.json
 python -m railscout verify /tmp/railscout-receipt.json \
   --source-root examples/project-source-packet
-python -m unittest discover -s tests -v
+python -m unittest tests.test_appraise -v
+# Full test suite (requires dev dependency pytest>=8: pip install -e '.[dev]'):
+pytest -v
 ```
 
 The checked-in `examples/project-source-packet/receipt.json` is a deterministic
