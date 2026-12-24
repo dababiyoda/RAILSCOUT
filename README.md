@@ -25,10 +25,9 @@ python -m railscout appraise examples/project-source-packet/manifest.json \
 python -m railscout verify /tmp/railscout-receipt.json \
   --source-root examples/project-source-packet
 python -m unittest tests.test_appraise -v
+# Full test suite (requires dev dependency pytest>=8: pip install -e '.[dev]'):
+pytest -v
 ```
-
-The other tests need the development install: `pip install -e ".[dev]"`, then
-`python -m pytest`.
 
 The checked-in `examples/project-source-packet/receipt.json` is a deterministic
 demonstration against three **real project source excerpts**. It finds a direct
