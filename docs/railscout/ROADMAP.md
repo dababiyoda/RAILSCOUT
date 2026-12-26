@@ -1,0 +1,56 @@
+# Implementation roadmap for parallel agents
+
+[Codex guide](../RAILSCOUT_CODEX.md) · [Interfaces I0–I8](ARCHITECTURE.md) · [Acceptance T0–T13](ACCEPTANCE.md) · [Evidence and gaps](SOURCES.md)
+
+**P · future work only.** No agent assignment, branch authorization, deployment, customer trial or start date follows from this plan. The letters designate independent ownership areas. One contributor can cover more than one. Parallel development of software is independent of the number of agents allowed to run a live investigation.
+
+## Before allocating work
+
+1. Re-read the current repository instructions, [control board](https://github.com/dababiyoda/uniimente-kernel/issues/554), [coordination thread](https://github.com/dababiyoda/uniimente-kernel/issues/96) and [development SOP snapshot](https://github.com/dababiyoda/uniimente-kernel/blob/08782e90b0a96c35a1c6250fb82f68df9e9a3b5d/docs/collaboration/GITHUB_DEV_TEAM_SOP.md). Reconcile competing work and current branch rules with the project owner. These lanes are logical boundaries, never an instruction to open one branch per lane, duplicate active work, contact anyone or bypass a queue.
+2. Pin the RailScout, Kernel and WMI bases. Compare [#13](https://github.com/dababiyoda/RAILSCOUT/pull/13), [the #16 shared-package test proposal](https://github.com/dababiyoda/RAILSCOUT/pull/16), [#17](https://github.com/dababiyoda/RAILSCOUT/pull/17), [Kernel #196](https://github.com/dababiyoda/uniimente-kernel/pull/196) and [WMI #43](https://github.com/dababiyoda/WealthMachineIntelligence/pull/43) to their defaults. Inventory what merged, changed or conflicts. Preserve authorship and dissent. Reuse compatible changes once. Never infer a deployment from a merged PR.
+3. Agree on the smallest end-to-end outcome. Start from an approved synthetic signal, produce a checked paper and two competing designs, stage one decision, restart on a counterexample and demonstrate the changed decision. Freeze a manual baseline, budget, hold conditions, supported platform and outcome labels before implementation. Do not wait for a selected real business to test this.
+4. Keep the v0 command and receipt contract intact. Run T0 in an isolated environment before and after each integration. Scope new work to a local, non-consequential path, with disabled external effects and no optional package required for v0. Record failures at the exact tested head.
+
+## Ownership map
+
+Suggested paths describe future scope only. A owns shared boundaries and composition. Each other lane owns its named module and corresponding unit-test directory only. H owns end-to-end evaluation and the immutable benchmark cases. No lane edits another repository, repository protections, shared CI, release policy or governance by implication.
+
+| Lane and owned area | Inputs → deliverable | Independent work while neighbors are absent | Required integration check |
+| --- | --- | --- | --- |
+| **A · Contracts and run control** · `contracts_local/`, controller and eventual CLI wiring | I0, I1 and I7. Define internal envelopes, mode, objective, revision, limits, stop checks, typed errors, one-next-action rule, stable IDs and receipt | Publish versioned examples and in-memory fakes. Model denied, interrupted, no-op and successful runs. Maintain dependency decision log | T0, T1, T6, T13. Stop or revocation halts pending work. Controller commits only complete admitted batches |
+| **B · State and provenance** · `history/` | I1 owner. Accepted events → source versions, projections, correction edges, recovery, duplicate control and revision-aware reads | Exercise A's example events against journal and SQLite candidates. Compare crash behavior and restoration. Pick one source of truth | T1–T3, T10. Restart and fresh reader reproduce the same state. Stale writer cannot erase a correction |
+| **C · Discovery and verification** · `research/` | I2, I3. Approved local corpus and research question → signals, source families, traceable claims, checked papers, challenges and gaps | Use synthetic sources, v0 appraisal as a read-only dependency and a fixture retrieval provider. Include shared-origin, outdated and adverse cases | T0, T3, T4. D can reconstruct the paper, locate each premise and explain abstention without network access |
+| **D · Design and transfer** · `design/` | I3 and I6 → I4. Alternatives, mechanisms, estimates, ranking, disproof, two passes and scoped learning proposals | Consume frozen papers and negative rules. Compare with token overlap and manual redesign. Preserve losing candidates | T4, T5, T10–T11. Different evidence changes a design or the reason for holding it. An irrelevant change cannot unlock it |
+| **E · Decision and outcome analysis** · `decisions/` | I4 and I0 → I5 and reviewed I6 events. Gate, queue, recommendation, approval limits, experiment plan, evidence of outcome and disposition | Use synthetic human decisions and grant denials. Produce no sending client or customer connector | T5–T6, T10, T12. Silence, restriction and stale versions fail closed. Economic proof remains separate from review readiness |
+| **F · Operator views and assets** · `views/` | Read-only I1 snapshot, I3–I7 → native intake view, queue, plain-language brief, printable launch packet, portfolio and metrics | Render frozen examples and empty states. Test long excerpts, correction alerts, conflicting dates, missing proof and redaction | T1, T9. A replacement operator can trace the deciding fact, downside, owner, next step and unresolved status from the packet |
+| **G · Consumer compatibility** · `adapters/` | I8 ↔ I0, I2, I7. Distinct Kernel appraisal and WMI refinement adapters, compatibility matrix and versioned fixtures | Use fake consumers and held messages. Divide into isolated Kernel and WMI subdirectories if staffed separately. No live mission needed | T7–T8. Both directions bind the correct parent, preserve false execution authority and resist duplicate or forged receipts |
+| **H · Independent evaluation** · `tests/acceptance/` and benchmark report | Public fixture contract plus sealed labels → baseline comparison, fault matrix, evidence report and counterexample | Prepare blind cases while B–G work. Keep expected outcomes outside model inputs. Record failures even if other owners disagree | T0–T13. Independently rerun the exact tuple and classify the demonstrated effect. No self-certified commercial result |
+
+## Interface freeze and parallel execution
+
+**Gate 0 · communication contract.** A and H agree on a small set of versioned examples before lanes diverge. Use one synthetic mission with two successive runs, two source origins, a duplicate, a correction, an unrelated case, a founder restriction, an expired scope and a missing return receipt. Publish field types, allowed statuses, mandatory versus unknown fields, canonical bytes per protocol, expected rejection categories, access classes and fake clock behavior. H retains separate held-out variants. A mock must reject what the intended receiver rejects.
+
+**Wave 1 · parallel development.** B, C, D, E, F, G and H use the same frozen contract with local fakes. A separately tests controller policy. No shared mutable database, queue or corpus between workers. Each lane supplies one good example, one adversarial example and a consumer test. Report a contract defect to A with the smallest reproducer. Keep the last accepted contract working. A schema change requires producer and consumer agreement, versioning, a compatibility fixture and rollback.
+
+**Gate 1 · pairwise integration.** Run these checks independently and preserve failures.
+
+| Pair | Boundary to exercise | Block integration if |
+| --- | --- | --- |
+| A + B | Crash before and after commit, replay, same-key conflicts, concurrent revisions | A partial decision appears, a duplicate changes state twice or recovery loses a restriction |
+| C + D | Source family → checked paper → design and counterexample | A design invents a payer, silently discards adverse evidence or relies on an expired source |
+| E + F | Recommendation and decision → short view, packet and queue | A pending proposal looks approved, an old version remains actionable or hidden data leaks |
+| G + H | Pinned consumer fixtures, wire versions, malformed and duplicate returns | A digest mismatch, false authority claim or missing acknowledgment appears successful |
+
+**Gate 2 · full local sequence.** A composes, B restores in a fresh process, H evaluates. Run C → D → E → F over an actual persisted snapshot, return the outcome to B, then rerun C and D on the revised context. Prove learning changed the second action. Use no outbound integrations. Reject a change that requires an external workspace or makes v0 dependent on a new stack.
+
+**Gate 3 · bounded interoperability.** After the local proof, G and the respective maintainers can test against separately approved pinned checkouts in a sandbox. Prove the actual consumer can reject and accept appropriate returns and resume the originating mission. Record the exact producer and consumer commits, schemas, roots, execution class and evidence. Keep a simulation label on synthetic inputs even when the consumer code is real. A passing WMI round trip cannot substitute for the Kernel path or vice versa.
+
+**Gate 4 · commercial evaluation, separately authorized.** Founder selects a wedge and permitted manual experiment. Freeze a customer outcome, cost ceiling, period, approval scope, evidence standard, appeal mechanism and stop rule. A human handles the external step. Verify the result independently. Consider venture software only after sufficient actual demand and repeatable delivery. Any production schedule, distribution, external access or expansion needs a separate decision with monitoring and shutdown proof.
+
+## Planning horizons and fallback
+
+* **First 30 days after any future start, indicative.** Aim for Gates 0–2 with the manual benchmark, source binding, two-cycle fixture, printable packet, denial tests and recovery. If source independence or decision quality fails, repair that failure before adding more agents.
+* **Through day 90, conditional.** Test a held-out portfolio including negative cases, evaluate optional components and operator onboarding, and seek Gate 3 where authorized. Prepare the smallest Gate 4 proposal only if prerequisites hold. Time elapsed cannot promote a gate.
+* **Beyond.** Evaluate continuous intake, local model variants, richer operator experience and learning across markets only when the bounded version demonstrates value. Defer autonomous scheduling, real-world commitments and wider infrastructure until the relevant owners resolve the open decisions.
+
+**Change handoff.** Each future lane should provide source and requirement IDs, inspected base and resulting commit, owned paths, schema versions, input/output fixtures, exact commands, receipts, adverse results, known gaps, downstream consumers, reviewer, one next action and rollback. Keep failed runs. Use the previous controller and a separate read-only snapshot to recover if a migration fails. Never roll a state store back over newer decisions or revive expired approvals. If a shared schema or authority change is necessary, stop that portion and seek its owner's decision. Continue independent fixture work within scope.

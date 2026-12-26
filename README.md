@@ -14,6 +14,10 @@ The founder described research agents producing papers that agents use to fact-c
 
 This is a provisional synthesis, not an exhaustive review or proof of deployment. See the [founder-intent handoff](https://github.com/dababiyoda/uniimente-kernel/issues/96) and the [dated source brief](docs/FOUNDER_SOURCE_AND_CODED_SLICE_2026-09-26.md). The bounded appraiser below is a useful slice, not the complete discovery-to-validation-to-learning system.
 
+## Codex planning guide
+
+Start with the [full RailScout handoff](docs/RAILSCOUT_CODEX.md) for founder corrections, evidence limits, the operating loop, custom architecture, component and license review, parallel workstreams and acceptance tests. The founder has superseded all historical Notion-based plans. RailScout owns its workflow, records and operator experience. Existing user data stays untouched. The plan grants no execution authority.
+
 ## Current implementation (v0)
 
 RailScout is the research and evidence organ of UNIIMENTE. The executable v0
@@ -57,12 +61,4 @@ external institution has accepted it.
 See [quoted founder intent and executable acceptance](docs/FOUNDER_SOURCE_AND_CODED_SLICE_2026-09-26.md),
 [RailScout implementation issue #8](https://github.com/dababiyoda/RAILSCOUT/issues/8)
 and [Kernel coordination #117](https://github.com/dababiyoda/uniimente-kernel/issues/117).
-This Python entrypoint can be invoked by a future bounded adapter. No adapter
-is registered in the current Kernel/GREG body from this RailScout branch;
-GREG cannot yet invoke the function as a signed mission. The Kernel remains
-the sole authority, grant, budget, evidence and consequence owner.
-
-The next integration work should consume the current `greg.capabilities`
-broker and journal on the reviewed product branch, apply read roots, receipt
-appraisal, and return control to the original mission. Verify the integration
-end to end; do not count this repository's CLI test as a durable GREG closure.
+This checkout provides a bounded CLI. A [separate Kernel integration snapshot](https://github.com/dababiyoda/uniimente-kernel/blob/8b465cb94be346c311d663c0dc7ebf5461a9ea81/greg/ventures.py) contains consumer code. Check the [branch evidence and gaps](docs/railscout/SOURCES.md) before drawing conclusions about registration, mission closure or live use. The Kernel owns identity, grants, budget, evidence policy and consequences. Integration requires a verified return to the originating mission.
