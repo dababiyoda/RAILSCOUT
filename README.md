@@ -1,5 +1,21 @@
 # RailScout
 
+## Intended purpose (provisional)
+
+RailScout is UNIIMENTE's recurring market and regenerative-infrastructure discovery organ: a business-building research refinery, not just a packet appraiser, a document-producing chatbot, or a single business. Its intended effect is to discover market friction, develop lawful infrastructure wedges, and improve the system through evidence and feedback.
+
+The aim is to move from research into business designs and real-world validation, not to confuse a persuasive document or an internal score with an accepted product, a buyer, or revenue. Lawful value creation and human authority remain constraints, not afterthoughts.
+
+### Intended operating loop
+
+An intended cycle starts with a goal, bottleneck and market friction; gathers traceable evidence and separates facts from assumptions; maps participants, incentives and constraints; generates, challenges and ranks business configurations; selects a bounded next action; seeks external evidence within authorized limits; and records outcomes, negative knowledge and the next action. Repeated cycles should improve designs, methods and reusable assets, not merely produce more papers.
+
+The founder described research agents producing papers that agents use to fact-check, improve and redesign business plans. The proof loop is part of RailScout itself, not a separate side project. Runs should preserve provenance, counterevidence, decisions, outcomes and learning for the next run; the currently authorized cadence and active wedge still need reconciliation.
+
+This is a provisional synthesis, not an exhaustive review or proof of deployment. See the [founder-intent handoff](https://github.com/dababiyoda/uniimente-kernel/issues/96) and the [dated source brief](docs/FOUNDER_SOURCE_AND_CODED_SLICE_2026-09-26.md). The bounded appraiser below is a useful slice, not the complete discovery-to-validation-to-learning system.
+
+## Current implementation (v0)
+
 RailScout is the research and evidence organ of UNIIMENTE. The executable v0
 appraises a **provided** opportunity packet. It checks that every quoted passage
 exists in unchanged source bytes, retains the contrary case, and refuses to call
